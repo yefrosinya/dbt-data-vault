@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: amo_raw
+    database: amocrm_dv
+    schema: amo_raw
+    tables:
+      - name: leads
+        description: "Сделки AmoCRM. Содержит вложенные JSON: contacts, companies, custom_fields_values"
+      - name: contacts
+        description: "Контакты AmoCRM"
+      - name: companies
+        description: "Компании AmoCRM"
+      - name: custom_fields
+        description: "Справочник кастомных полей (field_id -> name, type, entity_type, enums)"

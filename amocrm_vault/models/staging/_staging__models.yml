@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_leads
+    description: "Staging leads with parsed custom fields and hash keys"
+    columns:
+      - name: lead_id
+        tests:
+          - not_null
+      - name: lead_hk
+        tests:
+          - not_null
+
+  - name: stg_contacts
+    description: "Staging contacts with parsed custom fields and hash keys"
+    columns:
+      - name: contact_id
+        tests:
+          - not_null
+      - name: contact_hk
+        tests:
+          - not_null
+
+  - name: stg_companies
+    description: "Staging companies with parsed custom fields and hash keys"
+    columns:
+      - name: company_id
+        tests:
+          - not_null
+      - name: company_hk
+        tests:
+          - not_null
+
+  - name: stg_lead_contact_link
+    description: "Parsed M2M lead-contact relationships from JSON"
+    columns:
+      - name: lead_contact_hk
+        tests:
+          - not_null
+      - name: lead_id
+        tests:
+          - not_null
+      - name: contact_id
+        tests:
+          - not_null
+
+  - name: stg_lead_company_link
+    description: "Parsed M2M lead-company relationships from JSON"
+    columns:
+      - name: lead_company_hk
+        tests:
+          - not_null
+      - name: lead_id
+        tests:
+          - not_null
+      - name: company_id
+        tests:
+          - not_null
+
+  - name: stg_custom_fields
+    description: "Custom fields reference table"
+    columns:
+      - name: field_id
+        tests:
+          - not_null
+          - unique

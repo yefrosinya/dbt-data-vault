@@ -1,0 +1,27 @@
+name: 'amocrm_vault'
+version: '1.0.0'
+
+profile: 'amocrm_vault'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  amocrm_vault:
+    staging:
+      +materialized: view
+      +schema: staging
+    vault:
+      +materialized: incremental
+      +schema: vault
+    mart:
+      +materialized: table
+      +schema: mart

@@ -1,0 +1,11 @@
+.idea/
+.venv/
+__pycache__/
+*.pyc
+
+*.DS_Store*
+
+logs/
+amocrm_vault/target/
+amocrm_vault/dbt_packages/
+amocrm_vault/logs/

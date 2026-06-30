@@ -1,0 +1,106 @@
+version: 2
+
+models:
+  - name: hub_lead
+    description: "Hub for leads (business key: lead_id)"
+    columns:
+      - name: lead_hk
+        tests:
+          - unique
+          - not_null
+
+  - name: hub_contact
+    description: "Hub for contacts (business key: contact_id)"
+    columns:
+      - name: contact_hk
+        tests:
+          - unique
+          - not_null
+
+  - name: hub_company
+    description: "Hub for companies (business key: company_id)"
+    columns:
+      - name: company_hk
+        tests:
+          - unique
+          - not_null
+
+  - name: link_lead_contact
+    description: "Link between leads and contacts"
+    columns:
+      - name: lead_contact_hk
+        tests:
+          - unique
+          - not_null
+      - name: lead_hk
+        tests:
+          - not_null
+          - relationships:
+              to: ref('hub_lead')
+              field: lead_hk
+      - name: contact_hk
+        tests:
+          - not_null
+
+  - name: link_lead_company
+    description: "Link between leads and companies"
+    columns:
+      - name: lead_company_hk
+        tests:
+          - unique
+          - not_null
+      - name: lead_hk
+        tests:
+          - not_null
+          - relationships:
+              to: ref('hub_lead')
+              field: lead_hk
+      - name: company_hk
+        tests:
+          - not_null
+
+  - name: link_lead_responsible
+    description: "Link between leads and responsible users"
+    columns:
+      - name: lead_responsible_hk
+        tests:
+          - unique
+          - not_null
+
+  - name: sat_lead_details
+    description: "Satellite with lead core attributes"
+    columns:
+      - name: lead_hk
+        tests:
+          - not_null
+          - relationships:
+              to: ref('hub_lead')
+              field: lead_hk
+
+  - name: sat_lead_custom_fields
+    description: "Satellite with lead custom fields"
+    columns:
+      - name: lead_hk
+        tests:
+          - not_null
+
+  - name: sat_contact_details
+    description: "Satellite with contact core attributes"
+    columns:
+      - name: contact_hk
+        tests:
+          - not_null
+
+  - name: sat_contact_custom_fields
+    description: "Satellite with contact custom fields (phone, email, etc)"
+    columns:
+      - name: contact_hk
+        tests:
+          - not_null
+
+  - name: sat_company_details
+    description: "Satellite with company attributes and custom fields"
+    columns:
+      - name: company_hk
+        tests:
+          - not_null
